@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funds</title>
+    <link rel="stylesheet" href="screen.css">
+    <script src="main.js" defer></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet" />
+
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Investy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../Frontend/adminDashboard.html">Admin
+                            Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../Frontend/funds.html">Funds</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../Frontend/investors.html">Investors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page"
+                            href="../Frontend/allocations.html">Allocations</a>
+                    </li>
+                    <form class="d-flex" role="search" action="../Frontend/login.html">
+                        <button class="btn btn-outline-success" type="submit">Logout</button>
+                    </form>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <div class="container mt-4" id="">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h3>All Funds</h3>
+            <button id="createFundBtn" class="btn btn-primary">+ Create Fund</button>
+        </div>
+
+        <div class="row mb-3 g-2">
+            <div class="col-md-4">
+                <input type="text" id="searchFunds" class="form-control" placeholder="Search by name..." />
+            </div>
+            <div class="col-md-3">
+                <select id="filterStatus" class="form-select">
+                    <option value="ALL">All Statuses</option>
+                    <option value="OPEN">Open</option>
+                    <option value="CLOSED">Closed</option>
+                    <option value="LIQUIDATING">Liquidating</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select id="filterType" class="form-select">
+                    <option value="ALL">All Types</option>
+                    <option value="ETF">ETF</option>
+                    <option value="MUTUAL_FUND">Mutual Fund</option>
+                    <option value="HEDGE_FUND">Hedge Fund</option>
+                    <option value="PRIVATE_EQUITY">Private Equity</option>
+
+                    <!-- Add your FundType enum values -->
+                </select>
+            </div>
+            <div class="col-md-2">
+                <select id="fundsSort" class="form-select">
+                    <option value="mostRecent">Most Recent</option>
+                    <option value="name">Name</option>
+                    <option value="capital">Capital</option>
+                    <option value="currencyCode">Currency Code</option>
+                    <option value="status">Status</option>
+                </select>
+            </div>
+        </div>
+
+        <p class="text-muted" id="resultsCount"></p>
+
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <section id="allFunds">
+
+        <!-- Leave, IS needed for JS #} -->
+
+
+    </section>
+
+
+
+    <!-- Funds Added Overlay -->
+    <section id="createFundSection" class="modal-overlay hidden">
+        <form id="createFundForm" class="fund-modal">
+            <div class="modal-header">
+                <h2>Create New Fund</h2>
+            </div>
+            <div class="mb-3">
+                <label for="fund_name" class="form-label">Fund Name</label>
+                <input type="text" class="form-control" id="fund_name" required />
+            </div>
+            <div class="mb-3">
+                <label for="targetCapital" class="form-label">Target Capital</label>
+                <input type="number" min="0" class="form-control" id="targetCapital" required />
+            </div>
+            <div class="mb-3">
+                <label for="currencyCode" class="form-label">Currency Code</label>
+                <input type="text" class="form-control" id="currencyCode" maxlength="3" required />
+            </div>
+            <div class="mb-3">
+                <label for="fundType" class="form-label">Fund Type</label>
+                <select class="form-select" id="fundType" required>
+                    <option value="" disabled selected>Select fund type</option>
+                    <option value="ETF">Exchange Traded Fund</option>
+                    <option value="MUTUAL_FUND">Mutual Fund</option>
+                    <option value="HEDGE_FUND">Hedge Fund</option>
+                    <option value="PRIVATE_EQUITY">Private Equity</option>
+
+
+                    <!-- Add your FundType enum values -->
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="fundStatus" class="form-label">Fund Status</label>
+                <select class="form-select" id="fundStatus" required>
+                    <option value="" disabled selected>Select fund status</option>
+                    <option value="OPEN">Open</option>
+                    <option value="CLOSED">Closed</option>
+                    <option value="LIQUIDATING">Liquidating</option>
+
+                    <!-- Add your FundStatus enum values -->
+                </select>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </section>
+
+
+
+    <section id="updateFundSection" class="modal-overlay hidden">
+        <form id="updateFundForm" class="fund-modal">
+            <div class="modal-header">
+                <h2>Update Fund</h2>
+            </div>
+            <div class="mb-3">
+                <label for="update_fund_name" class="form-label">Fund Name</label>
+                <input type="text" class="form-control" id="update_fund_name" required />
+            </div>
+            <div class="mb-3">
+                <label for="update_targetCapital" class="form-label">Target Capital</label>
+                <input type="number" min="0" form-control id="update_targetCapital" required />
+            </div>
+            <div class="mb-3">
+                <label for="update_currencyCode" class="form-label">Currency Code</label>
+                <input type="text" class="form-control" id="update_currencyCode" maxlength="3" required />
+            </div>
+            <div class="mb-3">
+                <label for="update_fundType" class="form-label">Fund Type</label>
+                <select class="form-select" id="update_fundType" required>
+                    <option value="" disabled>Select fund type</option>
+                    <option value="ETF">Exchange Traded Fund</option>
+                    <option value="MUTUAL_FUND">Mutual Fund</option>
+                    <option value="HEDGE_FUND">Hedge Fund</option>
+                    <option value="PRIVATE_EQUITY">Private Equity</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="update_fundStatus" class="form-label">Fund Status</label>
+                <select class="form-select" id="update_fundStatus" required>
+                    <option value="" disabled>Select fund status</option>
+                    <option value="OPEN">Open</option>
+                    <option value="CLOSED">Closed</option>
+                    <option value="LIQUIDATING">Liquidating</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Update Fund</button>
+                <button type="button" id="cancelUpdateBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </section>
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>

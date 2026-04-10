@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="screen.css">
+    <script src="adminDashboard.js" defer></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Investy</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="adminDashboard.html">Admin Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="funds.html">Funds</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="investors.html">Investors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="allocations.html">Allocations</a>
+                    </li>
+                </ul>
+                <button id="logoutBtn" class="btn btn-outline-danger">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+
+        <div class="mb-4">
+            <h3 id="welcomeMessage">Admin Dashboard</h3>
+            <p class="text-muted">Overview of all funds and investor activity.</p>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-center p-3">
+                    <p class="text-muted mb-1">Total Funds</p>
+                    <h4 id="totalFunds">0</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-3">
+                    <p class="text-muted mb-1">Total Investors</p>
+                    <h4 id="totalInvestors">0</h4>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-center p-3">
+                    <p class="text-muted mb-1">Total Capital Committed</p>
+                    <h4 id="totalCapital">$0</h4>
+                </div>
+            </div>
+        </div>
+
+        <h5 class="mb-3">All Funds</h5>
+        <div id="allFundCards" class="row">
+        </div>
+
+    </div>
+</body>
+</html>

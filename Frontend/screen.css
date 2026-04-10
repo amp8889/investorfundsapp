@@ -1,0 +1,235 @@
+html{
+
+    background-color:  #f8f7ff;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    /* margin-left: 3em;
+    margin-right: 3em; */
+    /* padding: 1em; */
+
+
+}
+
+body{
+    background-color: #f8f7ff;
+
+}
+
+nav{
+    background-color: #0A0F0D !important;
+}
+
+
+/* Login page--------------------------------------------------------------*/
+#loginTitle{
+        color: #153243;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+}
+
+#loginSection{
+    padding-top: 12em;
+        color: #153243;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        background-color: #F8F7FF;
+}
+/* }
+
+
+
+
+
+
+
+
+
+
+
+/*Fund Management Page ------------------------------------------------*/
+
+#allFunds, #allAllocations, #allInvestors{
+    /* background-color: orange; */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    /* margin: 1em; */
+    background-color: #f8f7ff;
+    font-weight: bold;
+    margin-top: 1em;
+    padding: .5em;
+    font-size: 1.25em;
+    margin-top: 1em;
+    
+    gap: 1em;
+    margin-left: 4em;
+    margin-right: 4em;
+
+    
+}
+
+
+
+/* .testClassFund {
+    display: flex;
+    margin-top: 1em;
+    padding: .5em;
+    justify-content: center;
+    flex-wrap: wrap;
+    font-size: 1.25em;
+    font-weight: bold;
+        background-color: #f8f7ff;
+
+    
+} */
+
+/* .fundSections {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: left;
+    margin: .5em;
+    min-width: 10em;
+    background-color: #f8f7ff;
+
+    
+
+} */
+
+#fundsOrder, #investorOrder, #AllocationsOrder{
+    background-color: #f8f7ff;
+
+    margin: 1em;
+
+    button{
+        background-color: #EC4E20;
+        color: #F8F7FF;
+    }
+
+    input{
+        background-color: #BDD4E7;
+    }
+
+}
+
+
+
+
+#fundsSortDiv, #investorsSortDiv{
+
+    input, select{
+    background-color: #BDD4E7;
+    }
+}
+
+
+
+.custom-header-footer {
+    background-color: #0A0F0D !important;
+    color: white !important;
+}
+
+.custom-body {
+    background-color: #F8F7FF !important;
+}
+
+#createFundForm, #updateFundForm, #updateAllocationForm, #createAllocationForm, #createInvestorForm, #updateInvestorForm{
+    /* color: orange; */
+    color: #0A0F0D;
+    background-color: #F8F7FF;
+
+    input{
+        background-color: #BDD4E7;
+    }
+
+    select {
+        background-color: #BDD4E7;
+    }
+    
+    button{
+        background-color: #EC4E20;
+        color: #F8F7FF;
+    }
+}
+
+
+
+
+    
+
+/*------Investors--------------------------------*/
+
+/* #allInvestors{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+} */
+
+/*----------------------Add Fund Pop up window------------------------------*/
+
+.hidden {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    width: 480px;
+    max-width: 90%;
+}
+
+.fund-modal {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    width: 480px;
+    max-width: 90%;
+    z-index: 1001;
+}
+
+.investor-modal {
+    background: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    width: 480px;
+    max-width: 90%;
+    z-index: 1001;
+}
+
+
+
+/*User Settings ----------------------------------*/
+
+#userSettings{
+    color: #153243;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* min-height: 80vh;        */
+
+}
+
+#allocationsCreateSection{
+    display: flex;
+    align-items: center;
+    justify-content: right;
+    padding-right: 1em;
+}

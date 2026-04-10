@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investors</title>
+    <link rel="stylesheet" href="screen.css">
+    <script src="investors.js" defer></script>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://getbootstrap.com/docs/5.3/assets/css/docs.css" rel="stylesheet" />
+
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Investy</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../Frontend/adminDashboard.html">Admin
+                            Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../Frontend/funds.html">Funds</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="../Frontend/investors.html">Investors</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page"
+                            href="../Frontend/allocations.html">Allocations</a>
+                    </li>
+                    <form class="d-flex" role="search" action="../Frontend/login.html">
+                        <button class="btn btn-outline-success" type="submit">Logout</button>
+                    </form>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+<div class="container mt-4" id="investorsSortDiv">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3>All Investors</h3>
+        <button id="createInvestorBtn" class="btn btn-primary">+ Create Investor</button>
+    </div>
+
+    <div class="row mb-3 g-2">
+        <div class="col-md-4">
+            <input type="text" id="searchInvestors" class="form-control" placeholder="Search by email..." />
+        </div>
+        <div class="col-md-3">
+            <select id="filterType" class="form-select">
+                <option value="ALL">All Types</option>
+                <option value="RETAIL">Retail</option>
+                <option value="INSTITUTIONAL">Institutional</option>
+                <option value="ACCREDITED">Accredited</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <select id="filterRisk" class="form-select">
+                <option value="ALL">All Risk Tolerances</option>
+                <option value="CONSERVATIVE">Conservative</option>
+                <option value="MODERATE">Moderate</option>
+                <option value="AGGRESSIVE">Aggressive</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <select id="investorsSort" class="form-select">
+                <option value="mostRecent">Most Recent</option>
+                <option value="email">Email</option>
+                <option value="totalInvested">Total Invested</option>
+                <option value="country">Country</option>
+                <option value="type">Type</option>
+            </select>
+        </div>
+    </div>
+
+    <p class="text-muted" id="resultsCount"></p>
+
+</div>
+
+
+    <section id="allInvestors">
+
+        <!-- Leave, IS needed for JS #} -->
+
+
+    </section>
+
+
+
+
+
+    <section id="createInvestorSection" class="modal-overlay hidden">
+        <form id="createInvestorForm" class="investor-modal">
+            <div class="modal-header">
+                <h2>Create New Investor</h2>
+            </div>
+            <div class="mb-3">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" class="form-control" id="country" required />
+            </div>
+            <div class="mb-3">
+                <label for="total_invested" class="form-label">Total Invested</label>
+                <input type="number" min="0" class="form-control" id="total_invested" required />
+            </div>
+            <div class="mb-3">
+                <label for="userEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="userEmail" required />
+            </div>
+            <div class="mb-3">
+                <label for="investor_type" class="form-label">Investor Type</label>
+                <select class="form-select" id="investor_type" required>
+                    <option value="" disabled selected>Select investor type</option>
+                    <option value="RETAIL">Retail</option>
+                    <option value="INSTITUTIONAL">Insitutional</option>
+                    <option value="ACCREDITED">Accredited</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="risk_tolerance" class="form-label">Risk Tolerance</label>
+                <select class="form-select" id="risk_tolerance" required>
+                    <option value="" disabled selected>Select Risk Tolerance</option>
+                    <option value="CONSERVATIVE">Conservative</option>
+                    <option value="MODERATE">Moderate</option>
+                    <option value="AGGRESSIVE">Aggressive</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+    <section id="updateInvestorSection" class="modal-overlay hidden">
+        <form id="updateInvestorForm" class="investor-modal">
+            <div class="modal-header">
+                <h2>Update Investor</h2>
+                <button type="button" id="closeUpdateModal" class="modal-close">✕</button>
+            </div>
+            <div class="mb-3">
+                <label for="update_country" class="form-label">Country</label>
+                <input type="text" class="form-control" id="update_country" required />
+            </div>
+            <div class="mb-3">
+                <label for="update_total_invested" class="form-label">Total Invested</label>
+                <input type="number" min="0" class="form-control" id="update_total_invested" required />
+            </div>
+            <div class="mb-3">
+                <label for="update_userEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="update_userEmail" required />
+            </div>
+            <div class="mb-3">
+                <label for="update_investor_type" class="form-label">Investor Type</label>
+                <select class="form-select" id="update_investor_type" required>
+                    <option value="" disabled>Select investor type</option>
+                    <option value="RETAIL">Retail</option>
+                    <option value="INSTITUTIONAL">Insitutional</option>
+                    <option value="ACCREDITED">Accredited</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="update_risk_tolerance" class="form-label">Risk Tolerance</label>
+                <select class="form-select" id="update_risk_tolerance" required>
+                    <option value="" disabled>Select Risk Tolerance</option>
+                    <option value="CONSERVATIVE">Conservative</option>
+                    <option value="MODERATE">Moderate</option>
+                    <option value="AGGRESSIVE">Aggressive</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Update Investor</button>
+                <button type="button" id="cancelUpdateBtn" class="btn btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>
+
+</html>
